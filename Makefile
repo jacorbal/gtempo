@@ -21,9 +21,8 @@ CCEXTRA    = -fdiagnostics-color=always -fdiagnostics-show-location=once
 CCWARN     = -Wpedantic -Wall -Wshadow -Wextra -Wwrite-strings -Wconversion -Werror
 GTK_CFLAGS = $(shell pkg-config --cflags gtk+-3.0)
 GTK_LDFLAGS = $(shell pkg-config --libs gtk+-3.0)
-SQL_LDFLAGS = -lsqlite3
 CCFLAGS    = ${CCOPTS} ${CCWARN} -std=${CCSTD} ${CCEXTRA} -I ${I_DIR} ${GTK_CFLAGS}
-LDFLAGS    = -l m -L ${L_DIR} ${GTK_LDFLAGS} ${SQL_LDFLAGS}
+LDFLAGS    = -l m -L ${L_DIR} ${GTK_LDFLAGS}
 
 # Use `make DEBUG=1` to add debugging information, symbol table, etc.
 DEBUG ?= 0
