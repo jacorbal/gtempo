@@ -98,14 +98,14 @@ void ui_on_reset_clicked(GtkButton *button, gpointer user_data)
 
     /* 'error_policy':
      *  - false: silent mode (invalid -> 0/truncate),
-     *  - true = strict mode (return -1 as error)
+     *  - true = strict mode (show error dialog and don't reset)
      */
     int h = parse_int_with_policy(h_str, 0, 99999, error_policy);
     int m = parse_int_with_policy(m_str, 0, 59, error_policy);
     int s = parse_int_with_policy(s_str, 0, 59, error_policy);
 
     if (error_policy && (h == -1 || m == -1 || s == -1)) {
-        /* Mostrar diálogo de error y no resetear */
+        /* Show dialog and do not reset */
         GtkWidget *dialog =
             gtk_message_dialog_new(
                     GTK_WINDOW(gtk_widget_get_toplevel(GTK_WIDGET(button))),
@@ -113,10 +113,10 @@ void ui_on_reset_clicked(GtkButton *button, gpointer user_data)
                     GTEMPO_DIALOG_INPUT_ERR);
         gtk_dialog_run(GTK_DIALOG(dialog));
         gtk_widget_destroy(dialog);
-        return;
+        return; /* Return withour resetting */
     }
 
-    /* Safe calc for 'total_seconds' with overflow check */
+    /* Safe calculation for 'total_seconds' with overflow check */
     long total = (long) h * 3600L + (long) m * 60L + (long) s;
     if (total > INT_MAX) total = INT_MAX;
 
