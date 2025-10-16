@@ -20,6 +20,9 @@
 /**
  * @brief Parse integer from string with bounds and error policy
  *
+ * Attempts to convert the input string to an integer, trimming it to
+ * the specified range [@p min_allowed, @p max_allowed].
+ *
  * @param s            Input C string to parse
  * @param min_allowed  Minimum allowed value
  * @param max_allowed  Maximum allowed value
@@ -29,7 +32,9 @@
  * @return Parsed integer, or -1 when @p error_policy is @c true and
  *         parsing fails
  *
- * @note Complexity: @e O(n) where @e n is length of input stringa
+ * @note Accepts whitespace after the number and does not support
+ *       negative numbers if @p min_allowed is non-negative
+ * @note Complexity: @e O(n) where @e n is length of input string
  */
 int parse_int_with_policy(const char *s,
         int min_allowed, int max_allowed, bool error_policy);

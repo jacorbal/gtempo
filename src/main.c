@@ -17,6 +17,7 @@ int main(int argc, char *argv[])
 {
     timer_td timer;
     memset(&timer, 0, sizeof(timer_td));
+
     timer.is_running = false;
 
     /* Timer start to zero */
