@@ -68,6 +68,7 @@ typedef struct {
     int total_seconds;          /**< Total configured seconds for timer */
     int remaining_seconds;      /**< Current remaining seconds */
     bool is_running;            /**< Flag indicating if timer is running */
+    GtkWidget *window;          /**< Pointer to the main window */
 } timer_td;
 
 

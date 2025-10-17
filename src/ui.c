@@ -113,7 +113,7 @@ void ui_on_reset_clicked(GtkButton *button, gpointer user_data)
                     GTEMPO_DIALOG_INPUT_ERR);
         gtk_dialog_run(GTK_DIALOG(dialog));
         gtk_widget_destroy(dialog);
-        return; /* Return withour resetting */
+        return; /* Return without resetting */
     }
 
     /* Safe calculation for 'total_seconds' with overflow check */
@@ -240,14 +240,23 @@ gboolean ui_countdown(gpointer user_data)
         ui_update_time_label(timer);
     } else {
         /* Time is zero */
+        if (timer->window) {
+            //gtk_window_present(GTK_WINDOW(timer->window));  /* Focus it */
+            gtk_window_set_urgency_hint(GTK_WINDOW(timer->window), TRUE);
+        }
+
+        /* Enable start button, making it responsive */
         if (timer->button_start && GTK_IS_WIDGET(timer->button_start)) {
             gtk_widget_set_sensitive(timer->button_start, TRUE);
         }
+
         /* Deactivate and restore label for "Pause/Resume" */
         ui_set_pause_label_and_state(timer, GTEMPO_LABEL_PAUSE, FALSE);
         if (timer->button_reset && GTK_IS_WIDGET(timer->button_reset)) {
             gtk_widget_set_sensitive(timer->button_reset, TRUE);
         }
+
+        /* Set current state of timer: not running */
         timer->is_running = 0;
 
         /* Execute command if any */
@@ -281,6 +290,7 @@ void ui_on_window_destroy(GtkWidget *widget, gpointer user_data)
 void ui_draw(timer_td *timer, const char *window_title)
 {
     GtkWidget *window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
+    timer->window = window;
 
     gtk_window_set_title(GTK_WINDOW(window), window_title);
     gtk_window_set_default_size(GTK_WINDOW(window), 300, 200);
